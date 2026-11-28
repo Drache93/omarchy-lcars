@@ -2,6 +2,8 @@
 
 An LCARS desktop for [Omarchy](https://omarchy.org): a live frame your tiled windows sit inside, Star Trek interface sounds, and a terminal that looks the part.
 
+![LCARS on Omarchy](screenshot.png)
+
 ## What you get
 
 **Live frame** (Omarchy shell plugin, replaces the top bar while the theme is active)

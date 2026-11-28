@@ -19,4 +19,5 @@ __lcars_precmd() {
 }
 PROMPT_COMMAND="__lcars_precmd${PROMPT_COMMAND:+; $PROMPT_COMMAND}"
 
-[[ -z $LCARS_NO_BANNER ]] && command -v lcars-banner >/dev/null && lcars-banner
+if [[ -z $LCARS_NO_BANNER ]] && command -v lcars-banner >/dev/null; then lcars-banner; fi
+true

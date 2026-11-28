@@ -1,0 +1,2 @@
+#!/bin/bash
+~/.local/bin/lcars-sounds play battery-low

@@ -1,0 +1,4 @@
+#!/bin/bash
+[[ $(cat ~/.local/state/omarchy/current/theme.name 2>/dev/null) == lcars ]] || exit 0
+~/.local/bin/lcars-sounds start
+~/.local/bin/lcars-sounds play boot

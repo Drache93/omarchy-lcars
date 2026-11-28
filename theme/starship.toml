@@ -1,0 +1,85 @@
+# LCARS prompt: colored panel blocks, black text, rounded end caps.
+add_newline = true
+command_timeout = 200
+format = """
+[](#ff9900)[ LCARS ](bold fg:#000000 bg:#ff9900) \
+$hostname\
+$directory\
+$git_branch\
+$git_status\
+$python\
+$nodejs\
+$rust\
+$cmd_duration\
+$status\
+[▄▄▄▄](#664466)
+[▐](#ff9900)$character"""
+right_format = "$jobs$time"
+
+[character]
+success_symbol = "[ ›](bold #ff9900)"
+error_symbol = "[ ›](bold #cc4444)"
+
+[hostname]
+ssh_only = true
+format = "[ $hostname ]($style) "
+style = "bold fg:#000000 bg:#99ccff"
+
+[directory]
+truncation_length = 3
+truncation_symbol = "…/"
+format = "[ $path ]($style)[$read_only]($read_only_style) "
+style = "bold fg:#000000 bg:#ffcc99"
+repo_root_style = "bold fg:#000000 bg:#ffcc99"
+repo_root_format = "[ $repo_root$path ]($repo_root_style)[$read_only]($read_only_style) "
+read_only = " RO "
+read_only_style = "bold fg:#000000 bg:#cc4444"
+
+[git_branch]
+format = "[  $branch ]($style)"
+style = "bold fg:#000000 bg:#cc99cc"
+
+[git_status]
+format = "([ $all_status$ahead_behind ]($style))[ ](bg:#cc99cc) "
+style = "bold fg:#000000 bg:#cc99cc"
+ahead = "⇡${count}"
+behind = "⇣${count}"
+diverged = "⇕${ahead_count}/${behind_count}"
+modified = "M"
+untracked = "?"
+staged = "+"
+deleted = "D"
+conflicted = "!"
+stashed = ""
+
+[python]
+format = "[ PY $version ]($style) "
+style = "bold fg:#000000 bg:#ffcc66"
+
+[nodejs]
+format = "[ JS $version ]($style) "
+style = "bold fg:#000000 bg:#ffcc66"
+
+[rust]
+format = "[ RS $version ]($style) "
+style = "bold fg:#000000 bg:#ffcc66"
+
+[cmd_duration]
+min_time = 2000
+format = "[ T+$duration ]($style) "
+style = "bold fg:#000000 bg:#9999ff"
+
+[status]
+disabled = false
+format = "[ ERR $status ]($style) "
+style = "bold fg:#000000 bg:#cc4444"
+
+[jobs]
+format = "[ $number JOBS ]($style) "
+style = "bold fg:#000000 bg:#ffcc66"
+
+[time]
+disabled = false
+time_format = "%H%M"
+format = "[ $time ]($style)[](#cc99cc)"
+style = "bold fg:#000000 bg:#cc99cc"

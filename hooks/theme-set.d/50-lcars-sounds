@@ -1,0 +1,13 @@
+#!/bin/bash
+# LCARS: start sounds and hide the Omarchy bar (the LCARS frame replaces it).
+# Other themes: stop sounds and bring the bar back, but only if LCARS hid it.
+MARK="$HOME/.local/state/omarchy/lcars-hid-bar"
+FLAG="$HOME/.local/state/omarchy/toggles/bar-off"
+if [[ $1 == lcars ]]; then
+  ~/.local/bin/lcars-sounds start
+  ~/.local/bin/lcars-sounds play boot
+  if [[ ! -e $FLAG ]]; then omarchy toggle bar on >/dev/null 2>&1 && touch "$MARK"; fi
+else
+  ~/.local/bin/lcars-sounds stop
+  if [[ -e $MARK ]]; then omarchy toggle bar off >/dev/null 2>&1; rm -f "$MARK"; fi
+fi

@@ -1,0 +1,11 @@
+# name             TrekCore path (https://www.trekcore.com/audio/<path>)
+workspace          computer/computerbeep_11.mp3
+window-open        computer/input_ok_2_clean.mp3
+window-close       computer/computerbeep_10.mp3
+notify             communicator/tng_chirp_clean.mp3
+notify-urgent      computer/hailbeep_clean.mp3
+error              computer/input_failed_clean.mp3
+boot               other/tng_poweringup.mp3
+theme-set          computer/processing.mp3
+battery-low        computer/alert01.mp3
+swoosh             doors/tng_swoosh_clean.mp3

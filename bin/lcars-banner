@@ -1,0 +1,32 @@
+#!/bin/bash
+# LCARS terminal header: panel strip, stardate and a live system readout.
+cols=$(tput cols 2>/dev/null || echo 80); (( cols > 96 )) && cols=96; (( cols < 60 )) && exit 0
+bg() { printf '\e[48;2;%d;%d;%dm' 0x${1:0:2} 0x${1:2:2} 0x${1:4:2}; }
+fg() { printf '\e[38;2;%d;%d;%dm' 0x${1:0:2} 0x${1:2:2} 0x${1:4:2}; }
+R=$'\e[0m'; B=$'\e[1m'; K=$(fg 000000)
+O=ff9900 P=ffcc99 L=cc99cc V=9999ff I=99ccff X=cc6666 Y=ffcc66
+block() { printf '%s%s%s%*s%s' "$(bg $1)" "$K$B" "$3" $(( $2 - ${#3} )) "" "$R"; }
+year=$(date +%Y) doy=$(date +%-j) days=$(( $(date -d "$year-12-31" +%-j) ))
+sd=$(awk -v y=$year -v d=$doy -v n=$days -v h=$(date +%-H) 'BEGIN{printf "%.1f",(y-1946)*1000+((d-1)+h/24)/n*1000}')
+up=$(uptime -p | sed 's/up //;s/ hours\?/h/;s/ minutes\?/m/;s/ days\?/d/;s/,//g')
+mem=$(free -m | awk '/Mem:/{printf "%.1f/%.1fG",$3/1024,$2/1024}')
+load=$(cut -d' ' -f1-3 /proc/loadavg)
+disk=$(df -h / | awk 'NR==2{print $3"/"$2}')
+host=$(hostnamectl hostname 2>/dev/null || cat /etc/hostname)
+w=$(( cols - 20 ))
+# top strip: elbow cap + segments + title
+title=" LCARS ACCESS GRANTED "
+seg=$(( cols - 14 - ${#title} - 4 ))
+printf '%s' "$(fg $O)"; printf ''; block $O 11 ""; printf ' '
+a=$(( seg*45/100 )) b=$(( seg*20/100 )) c=$(( seg - a - b - 2 ))
+block $L $a ""; printf ' '; block $P $b ""; printf ' '; block $V $c ""
+printf '%s%s%s\n' "$(fg $O)$B" "$title" "$R"
+row() { block $1 12 " $2"; printf '  %s%-9s%s%-20s %s%-8s%s%s\n' "$(fg $O)$B" "$3" "$R$(fg $P)" "$4" "$(fg $O)$B" "$5" "$R$(fg $I)" "$6$R"; }
+row $P "02-$((RANDOM%9000+1000))" STARDATE "$sd" HOST "$host"
+row $L "03-$((RANDOM%9000+1000))" UPTIME "$up" KERNEL "$(uname -r | cut -d- -f1)"
+row $V "04-$((RANDOM%9000+1000))" MEMORY "$mem" LOAD "$load"
+row $X "05-$((RANDOM%9000+1000))" DISK "$disk" SHELL "bash ${BASH_VERSION%%(*}"
+# bottom strip
+printf '%s' "$(fg $L)"; printf ''; block $L 11 ""; printf ' '
+block $O $(( seg*30/100 )) ""; printf ' '; block $Y $(( seg*15/100 )) ""; printf ' '; block $P $(( cols - 14 - seg*45/100 - 5 )) ""
+printf '%s%s\n\n' "$(fg $P)" "$R"
